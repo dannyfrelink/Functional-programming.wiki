@@ -146,3 +146,82 @@ function changeAnswers() {
 
 changeAnswers();
 ```
+
+## Vrijdag 29-10
+
+Helaas was ik vandaag ziek en ben ik dus niet in staat geweest om naar school te komen. Uiteraard heb ik wel geprobeerd om thuis zoveel mogelijk voor elkaar te krijgen, maar ik merkte dat ik vandaag veel vast liep. Ik begon met een simpelere en cleanere manier te vinden van de antwoorden aanpassen. Dit is uiteindelijk gelukt met behulp van de demo code van over chaining van Robert. Hieronder is deze code te vinden:
+
+```js
+let cleanData = () => {
+    // Filter alleen antwoorden van één vraag
+    let dataSet = data.map((data) => {
+        return data['Wat wil je worden als je groot bent?'];
+    });
+    
+    // Pas alle antwoorden aan
+    return changedData = dataSet.map((data) => {
+        if (typeof data === 'string' && data.length > 1) {
+            data = data
+                .toLowerCase()
+                .replace(/[^\w\s]/gi, '')
+                .replace('frontend', 'front-end')
+                .replace(/code designer|front-ender|webdeveloper  webdesigner/gi, 'front-end developer')
+                .replace('lead bij een design agency of zelfstandig ondernemer', 'ondernemer')
+                .replace(/geen idee we zien wel hoe het loopt|geen idee/gi, 'geen antwoord')
+                .replace(/rijk|multimiljonair/gi, 'welvarend')
+                .replace('blij', 'gelukkig')
+                .replace('fietsen maken', 'fietsenmaker');
+                return data.charAt(0).toUpperCase() + data.slice(1);
+        } else {
+            return 'Geen antwoord';
+        }
+    });
+};
+
+cleanData();
+```
+
+Vervolgens ben ik gaan proberen om de antwoorden op de vragen eruit te gaan filteren door gebruik te maken van een cleanere functie. Hiervoor heb ik verschillende soorten opties geprobeerd en begon ik met een filterfunctie in een andere functie. Zo hoopte ik door die functie aan te roepen en een waarde mee te geven, zo iedere keer de filter te kunnen beïnvloeden (zie hieronder).
+
+```js
+const filterData = (match) => {
+    changedData.filter(answers => 
+        answers.match(match)
+    );
+}
+
+console.log(filterData('"Front"'));
+```
+
+Van Robert kreeg ik de tip om reduce() uit te proberen en dat ben ik dan ook gaan doen. Ik heb verschillende documentatie bekeken, maar om te zeggen dat ik er veel wijzer van werd, dat zeker niet. Uiteindelijk ben ik gewoon wat dingen gaan proberen en was dit uiteindelijk waar ik op uit kwam. Volgens documentatie zou dit dan het aantal mensen die Front-end Developer hadden gekozen, naar voren moeten laten komen, maar dat werkte helaas ook niet.
+
+```js
+const test = changedData.reduce((total, data) => {
+    total + data.match('Front')
+}, 0)
+```
+
+Tot slot een manier die wel werkt, maar alles behalve clean code is, is hieronder te zien. Hiervoor heb ik een counter gemaakt die voor iedere value die aan de eisen voldoet er 1 bij optelt. Echter moet ik dan vervolgens voor iedere variable apart nog een aantal stappen toevoegen, waardoor er alsnog veel herhaling plaatsvind.
+
+```js
+const counts = {};
+changedData.forEach((x) => {
+    counts[x] = (counts[x] || 0) + 1;
+});
+
+let frontEnd = lodash.pick(counts, ['Front-end developer']);
+let happy = lodash.pick(counts, ['Gelukkig']);
+let rich = lodash.pick(counts, ['Welvarend']);
+let successful = lodash.pick(counts, ['Succesvol'])
+let entrepreneur = lodash.pick(counts, ['Ondernemer'])
+let noAnswer = lodash.pick(counts, ['Geen antwoord']);
+let other = lodash.pick(counts, ['Vader', 'Full time kunnen reizen', 'Astronaut', 'Fietsenmaker', 'Zanger', 'Tattoo artiest', 'Klein']);
+
+frontEnd = Object.values(frontEnd);
+happy = Object.values(happy);
+rich = Object.values(rich);
+successful = Object.values(successful)
+entrepreneur = Object.values(entrepreneur)
+noAnswer = Object.values(noAnswer);
+other = Object.values(other);
+```
