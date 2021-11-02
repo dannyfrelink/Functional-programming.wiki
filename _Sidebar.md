@@ -1,0 +1,1 @@
+*[Logboek dag 1, 2 & 3](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-1,-2-&-3)
