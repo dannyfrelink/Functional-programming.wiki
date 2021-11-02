@@ -140,3 +140,5 @@ let oceania = countries
     .map(country => country.currency.split(',').shift())
     .reduce((j, k) => j.add(k), new Set())
 ```
+
+Verder ben ik vandaag veel bezig geweest met de ietwat saaiere taken (naar mijn mening), namelijk documentatie. Ik ben veel bezig geweest met het indelen van de onderdelen in mijn Wiki, het maken van een toegankelijke sidebar, etc. Ook heb ik gewerkt aan het opschonen van mijn code. Zo heb ik vaak de neiging om code die ik eerder heb geschreven, maar nu niet meer gebruik, toch te laten staan in mijn code editor. Vaak comment ik het weg en staat het vervolgens nog dagen te niksen, voor het geval dat ik het ooit nog wil gebruiken. Vandaag was de dag om hier allemaal afscheid van te nemen. Tot slot ben ik ook begonnen aan het opmaken van mijn README.
