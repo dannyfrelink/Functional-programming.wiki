@@ -60,3 +60,83 @@ fetch('https://exchangerate-api.p.rapidapi.com/rapid/latest/EUR', {
         console.error(err);
     });
 ```
+
+## Dinsdag 02-11
+
+Voor het opsplitsen van mijn valuta in continenten ben ik gaan werken met _switch_. Hiervoor heb ik met _case_ de verschillende continenten opgesplitst en zo de waardes van de currency aan verschillende variabelen meegegeven. Hieronder is te zien hoe ik dat heb gedaan:
+
+```js
+countries.forEach(country => {
+    const currencies = country.currency.split(',').shift();
+
+    switch(country.continent) {
+        case 'SA':
+            southAmerika.push(currencies)
+            break;
+        case 'NA':
+            northAmerika.push(currencies)
+            break;
+        case 'EU':
+            europe.push(currencies)
+            break;
+        case 'AF':
+            afrika.push(currencies)
+            break;
+        case 'AS':
+            asia.push(currencies)
+            break;
+        case 'OC':
+            oceania.push(currencies)
+            break;
+        case 'AN':
+            antartica.push(currencies)
+            break;
+    }
+});
+```
+
+Nadat ik alle valuta's die bij de continenten hoorde allemaal in aparte arrays had gekregen, kwam ik erachter dat er veel dubbele in de arrays  naar voren kwamen. Dit was voor mijn code niet nodig en ben ik dus een manier gaan zoeken om de dubbelen als één weer te geven. Hiervoor ben ik gebruik gaan maken van Set en hieronder is te zien hoe ik dat heb gedaan.
+
+```js
+southAmerika = [...new Set(southAmerika)];
+northAmerika = [...new Set(northAmerika)];
+europe = [...new Set(europe)];
+afrika = [...new Set(afrika)];
+asia = [...new Set(asia)];
+oceania = [...new Set(oceania)];
+antartica = [...new Set(antartica)];
+```
+
+Uiteraard vond ik het erg fijn dat ik code had gevonden die voor mij werkte en de gewenste uitkomst weergaf, maar ik vond dat er toch veel herhaling was. Ik ben meerdere oplossingen gaan proberen om ervoor te zorgen dat mijn code verkleind werd. Helaas lukte het mij telkens maar niet om iets aan de praat te krijgen. Uiteindelijk besloot ik om om hulp te vragen en kwam Robert met een geniale oplossing voor mijn probleem. Hieronder is te zien hoe ik per variabele eerst _filter_ op de continenten, vervolgens pak ik daarvan met _map_ alle valuta's die daarbij horen en tot slot haal ik met _reduce_ alle dubbele waardes uit de array.
+
+```js
+let europe = countries
+    .filter(country => country.continent === 'EU')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+
+let southAmerika = countries
+    .filter(country => country.continent === 'SA')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+
+let northAmerika = countries
+    .filter(country => country.continent === 'NA')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+
+let africa = countries
+    .filter(country => country.continent === 'AF')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+
+let asia = countries
+    .filter(country => country.continent === 'AS')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+
+let oceania = countries
+    .filter(country => country.continent === 'OC')
+    .map(country => country.currency.split(',').shift())
+    .reduce((j, k) => j.add(k), new Set())
+```
