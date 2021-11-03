@@ -44,7 +44,7 @@ Het doel voor vandaag is om een manier te vinden om een functie te kunnen schrij
 
 ```js
 // Sorteer API per continent
-const filterContinents = (data, continent) => {
+const filterContinents = continent => {
     Object.keys(data.rates).map(key => {
         if(continent.has(key) && key !== 'EUR') {
             return `${key}: ${data.rates[key]}`;
