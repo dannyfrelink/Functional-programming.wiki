@@ -114,3 +114,24 @@ const filterContinents = (data, continent) => {
     });
 }
 ```
+
+Ik besluit om ook alvast een berekening te gaan maken van het gemiddelde van de bedragen per continent. Hiervoor ben ik wederom de functie buiten en het aanroepen binnen de _then()_ gaan schrijven. Voor de functie wil ik dit keer alleen de value meegeven (`data.rates[key]`). Vervolgens moet ik wederom de _undefined_ values eruit filteren met de eerder geschreven functie. Tot slot moet ik het gemiddelde berekenen door met _reduce()_ een simpele functie te schrijven. Ook kies ik ervoor om het bedrag af te ronden door _Math.round()_ te gebruiken. Ik zal hieronder het voorbeeld laten zien voor 1 continent om herhaling te vermijden.
+
+#### Binnen de _then()_:
+```js
+let valuesEurope = getCurrencyValues(data, europeanCurrencies);
+valuesEurope = removeUndefined(valuesEurope);
+let averageEurope = Math.round(valuesEurope.reduce((a,b) => a + b, 0) / valuesEurope.length)
+```
+
+#### Buiten de _then()_:
+```js
+// Ophalen alle waardes per continent
+const getCurrencyValues = (data, continent) => {
+    return Object.keys(data.rates).map(key => {
+        if(continent.has(key) && key !== 'EUR') {
+            return data.rates[key]
+        }
+    });
+}
+```
