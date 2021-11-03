@@ -37,3 +37,80 @@ europe = europe.filter(entry => {
     return entry !== undefined;
 });
 ```
+
+## Donderdag 04-11
+
+Het doel voor vandaag is om een manier te vinden om een functie te kunnen schrijven voor de code van gister, zodat ik mijn code niet voor ieder continent telkens hoef te herhalen. Hiervoor dacht ik allereerst dat het gewoon een kwestie is van 'zet er een functie omheen'. Echter is dit alleen, niet de oplossing. 
+
+```js
+// Sorteer API per continent
+const filterContinents = (data, continent) => {
+    Object.keys(data.rates).map(key => {
+        if(continent.has(key) && key !== 'EUR') {
+            return `${key}: ${data.rates[key]}`;
+        }
+    });
+}
+
+// Undefined uit array verwijderen
+const removeUndefined = continent => {
+    continent.filter(entry => {
+        return entry !== undefined;
+    });
+}
+```
+
+Ik ben eindeloos op zoek gegaan naar hoe ik het zou kunnen doen, maar nergens staat een oplossing voor mijn probleem. Ik heb van alles geprobeerd om aan te passen, maar niks werkte. Het gekke is, is dat wanneer ik een `console.log()` binnen de functie plaats, ik het gewenste resultaat krijg. Wanneer ik deze buiten de functie plaats, krijg ik _undefined_ als resultaat. Na lang kijken naar wat er mis kon zijn, bedacht ik mij ineens dat ik wel de waarde uit de filter return, maar de filter zelf niet uit de functie return. Alsof het woord _return_ magisch is, doet het opeens eindelijk wat ik wil.
+
+```js
+// Sorteer API per continent
+const filterContinents = continent => {
+    return Object.keys(data.rates).map(key => {
+        if(continent.has(key) && key !== 'EUR') {
+            return `${key}: ${data.rates[key]}`;
+        }
+    });
+}
+
+// Undefined uit array verwijderen
+const removeUndefined = continent => {
+    return continent.filter(entry => {
+        return entry !== undefined;
+    });
+}
+```
+
+Aangezien ik vanaf het begin gewoon ben gaan werken aan mijn code binnen mijn _then()_ en dat niet de bedoeling was, ging ik ook aan de slag om dit aan te passen. Voor het aanmaken van mijn variabelen die afhankelijk waren van mijn NPM package was dit geen probleem en deze kon ik er gewoon buiten zetten. Voor mijn functie waarin ik de data uit de API gebruik is dat niet een kwestie van alleen verplaatsen. Dit heb ik op de volgende manier opgelost:
+
+#### Binnen de _then()_
+```js
+europe = filterContinents(data, europe);
+europe = removeUndefined(europe);
+
+southAmerika = filterContinents(data, southAmerika);
+southAmerika = removeUndefined(southAmerika);
+
+northAmerika = filterContinents(data, northAmerika);
+northAmerika = removeUndefined(northAmerika);
+
+africa = filterContinents(data, africa);
+africa = removeUndefined(africa);
+
+asia = filterContinents(data, asia);
+asia = removeUndefined(asia);
+
+oceania = filterContinents(data, oceania);
+oceania = removeUndefined(oceania);
+```
+
+#### Buiten de _then()_
+```js
+// Sorteer API per continent
+const filterContinents = (data, continent) => {
+    return Object.keys(data.rates).map(key => {
+        if(continent.has(key) && key !== 'EUR') {
+            return `${key}: ${data.rates[key]}`;
+        }
+    });
+}
+```
