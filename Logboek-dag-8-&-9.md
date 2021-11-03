@@ -1,0 +1,39 @@
+## Woensdag 03-11
+
+De afgelopen 2 dagen ben ik veel bezig geweest met het filteren van mijn NPM package 'countries-list' om de currencies van de landen allemaal op te kunnen splitsen per continent. Dit was uiteindelijk gelukt, zoals te lezen is bij [dag 7](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-6-&-7#dinsdag-02-11). Vandaag is het dus eindelijk tijd om de data uit mijn API te gaan verdelen over de verschillende continenten. Ik had al wat dingen in mijn hoofd hoe ik dit eventueel voor elkaar zou kunnen krijgen, dus ik kan meteen aan de slag.
+
+Mijn eerste gedachte is om een manier te verzinnen hoe ik kan kijken of de key van mijn dataset gelijk is aan de waarde in mijn variabelen (opgesplitst per continent). Hiervoor ga ik een _forEach()_ loop gebruiken om te kunnen controleren of een individuele key gelijk is aan 1 van de waardes in mijn variabelen.
+
+```js
+Object.keys(data.rates).forEach(key => {
+    console.log(key);
+});
+```
+
+Om te kunnen kijken of de _key_ gelijk is aan een waarde in mijn variabelen ga ik op zoek naar een manier om in een object te kunnen zoeken. Ik vind redelijk snel de optie _hasOwnProperty()_, maar omdat ik er een _Set Object_ van heb gemaakt, werkt dit niet zoals ik wil. Na kort verder zoeken vind ik de optie _has()_ en ook deze probeer ik uit. Dit keer met groter succes. Ik hou een array over met hierin alleen de valuta's die bij `europe` horen.
+
+```js
+Object.keys(data.rates).forEach(key => {    
+    if(europe.has(key)) {
+        console.log(key)
+    }
+});
+```
+
+Vervolgens kwam de vraag: hoe krijg ik het voor elkaar om in een Object.keys().forEach() ook de values mee te kunnen geven. Hiervoor heb ik verschillende dingen uitgeprobeerd (zoals _Object.entries()_, etc.), maar ik kreeg het niet voor elkaar om alleen de values van de gefilterde keys naar voren te krijgen. Uiteindelijk zie ik veel mensen `object[key]` gebruiken en ik begin me af te vragen waarom je dat zou doen in plaats van gewoon `key`. Ik besluit te kijken wat deze waarde terug geeft en kom erachter dat dit de waardes van de aangesloten keys teruggeeft. Met wat oude kennis besluit ik om de twee aan elkaar te plakken in een string door _backticks_ te gebruiken. Dit werkt met _forEach()_ niet zoals ik wil en ik besluit om _map()_ te gebruiken.
+
+```js
+europe = Object.keys(data.rates).map(key => {
+    if(europe.has(key)) {
+        return `${key}: ${data.rates[key]}`
+    }
+});
+```
+
+_Map()_ geeft mij een array terug waarin de waardes die eruit gefilterd heb allemaal zichtbaar zijn, maar de waardes die ik niet wilde zien, zijn vervangen door _undefined_. Aangezien ik deze values uit mijn array wil hebben, ga ik kijken naar een oplossing hiervoor. Ik vind al gauw een oplossing door met _filter()_ de ongewenste values eruit te filteren. Zo blijft er een array over met alle waardes die ik wil hebben.
+
+```js
+europe = europe.filter(entry => {
+    return entry !== undefined;
+});
+```
