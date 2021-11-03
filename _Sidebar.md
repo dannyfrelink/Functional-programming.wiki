@@ -2,6 +2,7 @@
 * [Logboek dag 1, 2 & 3](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-1,-2-&-3)
 * [Logboek dag 4 & 5](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-4-&-5)
 * [Logboek dag 6 & 7](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-6-&-7)
+* [Logboek dag 8 & 9](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-8-&-)
 
 ### Onderzoek:
 * [Functional Programming](https://github.com/dannyfrelink/Functional-programming/wiki/Research#functional-programming)
