@@ -1,6 +1,6 @@
 ### Functional Programming:
 * Wat is functioneel programmeren?. (z.d.). Netinbag. Geraadpleegd op 27 oktober 2021, van https://www.netinbag.com/nl/internet/what-is-functional-programming.html
-* What is Functional Programming? Tutorial with Example. (October 7, 2021). M. Martin. Geraadpleegd op 27 oktober 2021, van https://www.guru99.com/functional-programming-tutorial.html
+* What is Functional Programming? Tutorial with Example. (Oktober, 2021). M. Martin. Geraadpleegd op 27 oktober 2021, van https://www.guru99.com/functional-programming-tutorial.html
 
 ### Hoisting:
 * JavaScript Hoisting. (z.d.). W3schools. Geraadpleegd op 2 november 2021, van https://www.w3schools.com/js/js_hoisting.asp
