@@ -82,7 +82,7 @@ const removeUndefined = continent => {
 
 Aangezien ik vanaf het begin gewoon ben gaan werken aan mijn code binnen mijn _then()_ en dat niet de bedoeling was, ging ik ook aan de slag om dit aan te passen. Voor het aanmaken van mijn variabelen die afhankelijk waren van mijn NPM package was dit geen probleem en deze kon ik er gewoon buiten zetten. Voor mijn functie waarin ik de data uit de API gebruik is dat niet een kwestie van alleen verplaatsen. Dit heb ik op de volgende manier opgelost:
 
-#### Binnen de _then()_
+#### Binnen de _then()_:
 ```js
 europe = filterContinents(data, europe);
 europe = removeUndefined(europe);
@@ -103,7 +103,7 @@ oceania = filterContinents(data, oceania);
 oceania = removeUndefined(oceania);
 ```
 
-#### Buiten de _then()_
+#### Buiten de _then()_:
 ```js
 // Sorteer API per continent
 const filterContinents = (data, continent) => {
