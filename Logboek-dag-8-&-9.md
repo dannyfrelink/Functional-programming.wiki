@@ -135,3 +135,22 @@ const getCurrencyValues = (data, continent) => {
     });
 }
 ```
+
+Tot slot ben ik nog aan het kijken wat ik allemaal kan opschonen en besluit ik een stuk overerving in mijn code aan te gaan pakken. Aangezien ik 6 continenten gebruik, waarvoor telkens dezelfde code gebruikt wordt, bestaat mijn code vaak uit herhaling. Dit stukje herhaling was alleen te vermijden door ook hiervoor een functie te schrijven. Aangezien deze code geen gebruik maakt van de data uit mijn API, hoef ik hiervoor niks toe te voegen binnen de _then()_.
+
+```js
+// Sorteer alle currencies per continent
+const sortCurrencies = continent => {
+    return countries
+        .filter(country => country.continent === continent)
+        .map(country => country.currency.split(',').shift())
+        .reduce((j, k) => j.add(k), new Set())
+}
+
+const europeanCurrencies = sortCurrencies('EU');
+const southAmericanCurrencies = sortCurrencies('SA');
+const northAmericanCurrencies = sortCurrencies('NA');
+const africanCurrencies = sortCurrencies('AF');
+const asianCurrencies = sortCurrencies('AS');
+const oceanianCurrencies = sortCurrencies('OC');
+```
