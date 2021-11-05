@@ -5,7 +5,7 @@
 * [Logboek dag 8 & 9](https://github.com/dannyfrelink/Functional-programming/wiki/Logboek-dag-8-&-9)
 
 ### 🔍 Onderzoek:
-* [Functional Programming](https://github.com/dannyfrelink/Functional-programming/wiki/Research#functional-programming)
-* [Hoisting](https://github.com/dannyfrelink/Functional-programming/wiki/Research#hoisting)
-* [Scope](https://github.com/dannyfrelink/Functional-programming/wiki/Research#scope)
+* [Functional Programming](https://github.com/dannyfrelink/Functional-programming/wiki/Onderzoek#functional-programming)
+* [Hoisting](https://github.com/dannyfrelink/Functional-programming/wiki/Onderzoek#hoisting)
+* [Scope](https://github.com/dannyfrelink/Functional-programming/wiki/Onderzoek#scope)
 * [Bronnen](https://github.com/dannyfrelink/Functional-programming/wiki/Bronnen)
